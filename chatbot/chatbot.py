@@ -39,8 +39,8 @@ def load_index_and_chunks():
 
 def search_similar_chunks(query, k=3):
     """Return the top-k most relevant text chunks for a query."""
-    if index is None or chunks is None:
-        raise ValueError("Index and chunks not loaded. Please run load_index_and_chunks() first.")
+    # Reload on every query so that a freshly uploaded document is always used.
+    load_index_and_chunks()
 
     query_embedding = embedder.encode([query])
     D, I = index.search(np.array(query_embedding).astype('float32'), k)
