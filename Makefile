@@ -30,7 +30,7 @@ run-app:
 	. ocr-env/bin/activate && streamlit run app/streamlit_app.py
 
 run-api:
-	. ocr-env/bin/activate && uvicorn api.api:app --host 0.0.0.0 --port 8000 --reload
+	. ocr-env/bin/activate && uvicorn api:app --host 0.0.0.0 --port 8000 --reload
 
 build-docker:
 	docker-compose build
